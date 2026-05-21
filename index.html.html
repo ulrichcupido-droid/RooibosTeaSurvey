@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rooibos Farm Cost Survey · Cederberg Co-operative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1A5C38;
+  --green-dark:#0F3D26;
+  --green-light:#E4F2EB;
+  --gold:#C9A84C;
+  --gold-light:#FDF5E1;
+  --red:#C0392B;
+  --red-light:#FDECEA;
+  --sand:#F7F3ED;
+  --warm-white:#FEFCF8;
+  --text:#1C1C1C;
+  --text-soft:#555;
+  --border:#D5CBBA;
+  --radius:14px;
+  --shadow:0 2px 12px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--sand);color:var(--text);min-height:100vh;padding-bottom:60px}
+/* ── TOP BAR ── */
+.topbar{background:var(--green);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-logo{width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.topbar-title{font-size:15px;font-weight:800;line-height:1.2}
+.topbar-sub{font-size:12px;opacity:.8}
+/* ── PROGRESS ── */
+.progress-wrap{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px}
+.progress-label{font-size:12px;color:var(--text-soft);margin-bottom:6px;font-weight:600}
+.progress-track{background:#e0d9ce;border-radius:99px;height:10px;overflow:hidden}
+.progress-fill{background:var(--gold);height:10px;border-radius:99px;transition:width .4s ease}
+.step-dots{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#e0d9ce;transition:background .3s}
+.dot.done{background:var(--gold)}
+.dot.active{background:var(--green);transform:scale(1.3)}
+/* ── CONTAINER ── */
+.container{max-width:680px;margin:0 auto;padding:20px 16px}
+/* ── CARD ── */
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}
+.card-head{padding:18px 20px 14px;border-bottom:3px solid var(--green-light)}
+.section-number{display:inline-block;background:var(--green);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;margin-bottom:8px;letter-spacing:.04em}
+.card-head h2{font-size:20px;font-weight:800;color:var(--green-dark);line-height:1.2}
+.card-head p{font-size:14px;color:var(--text-soft);margin-top:6px;line-height:1.5}
+.tip{background:var(--gold-light);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;color:#5a4200;margin:12px 20px 0;line-height:1.5}
+.tip strong{color:#3a2800}
+.card-body{padding:16px 20px}
+/* ── FORM ELEMENTS ── */
+.field{margin-bottom:18px}
+.field label{display:block;font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.4}
+.field .hint{font-size:12px;color:var(--text-soft);margin-bottom:6px;font-style:italic}
+input[type=number], input[type=text], select, textarea{
+  width:100%;padding:13px 14px;border:2px solid var(--border);border-radius:10px;
+  font-family:'Nunito',sans-serif;font-size:15px;color:var(--text);background:#fff;
+  transition:border-color .2s;appearance:none;-webkit-appearance:none
+}
+input:focus, select:focus, textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(26,92,56,.12)}
+input[type=number]{font-size:18px;font-weight:700;text-align:right;padding-right:56px}
+.input-wrap{position:relative}
+.input-unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text-soft);font-weight:600;pointer-events:none}
+/* ── CHECKBOX & RADIO GROUPS ── */
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid var(--border);border-radius:10px;cursor:pointer;transition:all .15s;background:#fff;font-size:15px;font-weight:600}
+.opt:hover{border-color:var(--green);background:var(--green-light)}
+.opt.selected{border-color:var(--green);background:var(--green-light)}
+.opt input{width:20px;height:20px;accent-color:var(--green);cursor:pointer;flex-shrink:0}
+/* ── RANGE ── */
+.range-wrap{padding:6px 0}
+input[type=range]{width:100%;accent-color:var(--green);height:6px;cursor:pointer}
+.range-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--text-soft);margin-top:4px}
+.range-display{text-align:center;font-size:24px;font-weight:800;color:var(--green);margin:8px 0 4px}
+/* ── SECTION DIVIDER ── */
+.divider{text-align:center;padding:10px 0;font-size:13px;color:var(--text-soft);font-weight:600;letter-spacing:.04em}
+/* ── BUTTONS ── */
+.btn-row{display:flex;gap:10px;margin-top:20px;padding:0 16px}
+.btn{padding:15px 24px;border-radius:12px;border:none;font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:all .2s;flex:1;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-prev{background:#fff;color:var(--green);border:2px solid var(--green)}
+.btn-prev:hover{background:var(--green-light)}
+.btn-next{background:var(--green);color:#fff;box-shadow:0 4px 14px rgba(26,92,56,.3)}
+.btn-next:hover{background:var(--green-dark);transform:translateY(-1px)}
+.btn-submit{background:var(--gold);color:#fff;box-shadow:0 4px 14px rgba(201,168,76,.4)}
+.btn-submit:hover{background:#a88630;transform:translateY(-1px)}
+.btn-csv{background:var(--green-dark);color:#fff;box-shadow:0 4px 14px rgba(15,61,38,.3);font-size:15px}
+.btn-csv:hover{transform:translateY(-1px)}
+/* ── WELCOME ── */
+.welcome{text-align:center;padding:32px 24px}
+.welcome-icon{font-size:56px;margin-bottom:16px}
+.welcome h1{font-size:26px;font-weight:800;color:var(--green-dark);margin-bottom:10px}
+.welcome p{font-size:15px;color:var(--text-soft);line-height:1.6;margin-bottom:8px}
+.lang-badge{display:inline-block;background:var(--gold-light);border:1px solid var(--gold);color:#5a4200;border-radius:20px;font-size:12px;font-weight:700;padding:4px 12px;margin-bottom:14px}
+.start-btn{background:var(--green);color:#fff;border:none;border-radius:14px;font-family:'Nunito',sans-serif;font-size:18px;font-weight:800;padding:18px 40px;cursor:pointer;box-shadow:0 6px 18px rgba(26,92,56,.3);transition:all .2s;margin-top:16px;width:100%}
+.start-btn:hover{background:var(--green-dark);transform:translateY(-2px)}
+/* ── COMPLETE SCREEN ── */
+.complete{text-align:center;padding:32px 24px}
+.complete-icon{font-size:64px;margin-bottom:16px}
+.complete h1{font-size:24px;font-weight:800;color:var(--green-dark);margin-bottom:10px}
+.complete p{font-size:15px;color:var(--text-soft);line-height:1.6;margin-bottom:6px}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0;text-align:left}
+.summary-item{background:var(--green-light);border-radius:10px;padding:12px;border-left:4px solid var(--green)}
+.summary-item .s-label{font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.04em}
+.summary-item .s-val{font-size:16px;font-weight:800;color:var(--text);margin-top:2px}
+/* ── REQUIRED ── */
+.req{color:var(--red);margin-left:2px}
+/* ── VALIDATION ── */
+.field.error input, .field.error select{border-color:var(--red)}
+.field.error .err-msg{display:block}
+.err-msg{display:none;font-size:12px;color:var(--red);margin-top:4px;font-weight:600}
+/* ── STEP TITLE ── */
+.step-title{font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;text-align:center;padding:12px 0 0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:420px){
+  .btn{font-size:14px;padding:13px 16px}
+  .opt{font-size:14px;padding:10px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">🌿</div>
+  <div>
+    <div class="topbar-title">Rooibos Farm Cost Survey</div>
+    <div class="topbar-sub">Cederberg Rooibos Farmers Co-operative</div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap" id="progressWrap" style="display:none">
+  <div class="progress-label" id="progressLabel">Step 1 of 8</div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:12%"></div></div>
+  <div class="step-dots" id="stepDots"></div>
+</div>
+
+<div class="container">
+  <div id="formArea"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// SURVEY DATA STORE
+// ══════════════════════════════════════════
+const DATA = {
+  meta: { season:'', ref:'', date: new Date().toISOString().slice(0,10), farmArea:'', rooibosArea:'', prodType:'', surveyYear:'' },
+  demo: { ageRange:'', gender:'', popGroup:'', language:'', disability:'', education:'', agriTraining:'', langMaterial:'', yearsRooibos:'', generational:'', primaryIncome:'', dependants:'', tenure:'', otherFarming:'', bankAccount:'', priorFinance:'', smartphone:'', govtSupport:'', memberSince:'', attendedAGM:'', voiceHeard:'', boardInterest:'', trainingNeeds:[] },
+  sectionA: { totalFarm:'', rooibosArea:'', prodType:'', ageStand:'', harvestGreen:'', harvestRed:'', harvestTotal:'', coopPct:'', prevHarvest:'', yearsOnProp:'' },
+  sectionB: { permWorkers:'', permWage:'', permMonths:'', seasonWorkers:'', seasonRate:'', seasonDays:'', uif:'', coida:'', transport:'', totalLabour:'', labourPerKg:'' },
+  sectionC: { equipment:'', maintenance:'', bags:'', fuel:'', vehicle:'', contract:'', totalHarvest:'', harvestPerKg:'' },
+  sectionD: { water:'', electricity:'', dryingMaint:'', dryingFuel:'', milling:'', sifting:'', packaging:'', qualityTest:'', totalProcess:'', processPerKg:'' },
+  sectionE: { rates:'', lease:'', bond:'', waterRates:'', borehole:'', deprVehicle:'', deprEquip:'', deprInfra:'', interest:'', totalCapital:'', capitalPerKg:'' },
+  sectionF: { rooibosLevy:'', fairtrade:'', organic:'', insurance:'', seeds:'', accounting:'', totalOverhead:'', overheadPerKg:'' }
+};
+
+// ══════════════════════════════════════════
+// STEPS DEFINITION
+// ══════════════════════════════════════════
+const STEPS = [
+  'welcome','demo','sectionA','sectionB','sectionC','sectionD','sectionE','sectionF','complete'
+];
+let currentStep = 0;
+
+// ══════════════════════════════════════════
+// RENDER ENGINE
+// ══════════════════════════════════════════
+function render() {
+  const area = document.getElementById('formArea');
+  const pw = document.getElementById('progressWrap');
+  const step = STEPS[currentStep];
+
+  if (step === 'welcome' || step === 'complete') {
+    pw.style.display = 'none';
+  } else {
+    pw.style.display = 'block';
+    const pct = Math.round(((currentStep) / (STEPS.length - 2)) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = `Step ${currentStep} of ${STEPS.length - 2}`;
+    // dots
+    const dots = document.getElementById('stepDots');
+    dots.innerHTML = '';
+    for (let i = 1; i <= STEPS.length - 2; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i < currentStep ? ' done' : i === currentStep ? ' active' : '');
+      dots.appendChild(d);
+    }
+  }
+
+  const renders = { welcome: renderWelcome, demo: renderDemo, sectionA: renderA, sectionB: renderB, sectionC: renderC, sectionD: renderD, sectionE: renderE, sectionF: renderF, complete: renderComplete };
+  area.innerHTML = renders[step]();
+  attachListeners();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── WELCOME ──────────────────────────────
+function renderWelcome() {
+  return `<div class="card"><div class="welcome">
+    <div class="welcome-icon">🌿</div>
+    <span class="lang-badge">Simple plain language form · English</span>
+    <h1>Hello! Welcome to the Farm Cost Survey</h1>
+    <p>This form helps the co-operative find a fair price for your Rooibos tea.</p>
+    <p>We need to know how much it costs you to grow and harvest your tea.</p>
+    <p style="margin-top:10px;font-weight:700;color:var(--green)">✔ Your answers are safe and private<br>✔ No name or surname needed<br>✔ Takes about 20 minutes<br>✔ You can stop and start again</p>
+    <div class="tip" style="text-align:left;margin:16px 0 0"><strong>📱 Easy to use:</strong> Just tap or click your answers. For money amounts, type in the number. If you are not sure, write your best guess — it all helps.</div>
+    <button class="start-btn" onclick="nextStep()">Start the survey →</button>
+  </div></div>`;
+}
+
+// ── DEMO ─────────────────────────────────
+function renderDemo() {
+  return `<div class="step-title">About you</div>
+  <div class="card">
+    <div class="card-head">
+      <span class="section-number">SECTION 1</span>
+      <h2>A little about you</h2>
+      <p>We do not ask your name. These questions help us understand who our members are so we can help you better.</p>
+    </div>
+    <div class="tip">🔒 <strong>Private:</strong> We only share group results — like "60% of members are aged 36 to 55". No one will know your personal answers.</div>
+    <div class="card-body">
+
+      ${radioField('demo_ageRange','How old are you?',['18 to 25','26 to 35','36 to 45','46 to 55','56 to 65','66 or older'],DATA.demo.ageRange)}
+      ${radioField('demo_gender','Are you ...?',['Male','Female','Other / prefer not to say'],DATA.demo.gender)}
+      ${radioField('demo_popGroup','Your population group (for government reporting only)',['African','Coloured','Indian or Asian','White','I prefer not to say'],DATA.demo.popGroup)}
+      ${radioField('demo_language','What language do you speak at home?',['Afrikaans','Xhosa','English','Another language'],DATA.demo.language)}
+      ${radioField('demo_disability','Do you have a disability?',['Yes','No','I prefer not to say'],DATA.demo.disability)}
+
+      <div class="divider">── Your schooling ──</div>
+
+      ${radioField('demo_education','What is the highest grade you finished at school?',['No schooling','Primary school (Grade 1 to 7)','High school (Grade 8 to 11)','Matric (Grade 12)','Certificate or diploma after school','University degree'],DATA.demo.education)}
+      ${radioField('demo_agriTraining','Have you done any farming training?',['Yes — a short course','Yes — a certificate or diploma','Yes — a university course','No farming training'],DATA.demo.agriTraining)}
+
+      <div class="divider">── Your farm life ──</div>
+
+      ${radioField('demo_yearsRooibos','How many years have you been growing Rooibos?',['Less than 2 years','2 to 5 years','6 to 10 years','11 to 20 years','More than 20 years'],DATA.demo.yearsRooibos)}
+      ${radioField('demo_generational','Did you learn Rooibos farming from your family?',['Yes — it is our family farm','Yes — I learnt from family but have my own land','No — I started on my own'],DATA.demo.generational)}
+      ${radioField('demo_primaryIncome','Is Rooibos your main way of earning money?',['Yes — it is my only income','Yes — it is my main income but I have other income too','No — I earn more from something else','No — it is just a small extra income'],DATA.demo.primaryIncome)}
+      ${radioField('demo_dependants','How many people in your house depend on the farm money?',['Only me','2 to 3 people','4 to 6 people','7 to 10 people','More than 10 people'],DATA.demo.dependants)}
+      ${radioField('demo_tenure','How do you hold your land?',['I own it — I have a title deed','Communal or traditional land','Long lease (more than 5 years)','Short lease (less than 5 years)','Government farm (PLAS)','Another way'],DATA.demo.tenure)}
+
+      <div class="divider">── Co-operative membership ──</div>
+
+      ${radioField('demo_memberSince','How long have you been a member of the co-operative?',['I am a founding member','Less than 1 year','1 to 3 years','4 to 7 years','More than 7 years'],DATA.demo.memberSince)}
+      ${radioField('demo_voiceHeard','Do you feel that the co-operative listens to you?',['Always','Most of the time','Sometimes','Rarely','Never'],DATA.demo.voiceHeard)}
+      ${radioField('demo_smartphone','Do you have a phone with internet (smartphone)?',['Yes — smartphone with data','Yes — basic phone only','No phone'],DATA.demo.smartphone)}
+
+    </div>
+  </div>
+  ${navButtons(false, true)}`;
+}
+
+// ── SECTION A ────────────────────────────
+function renderA() {
+  return `<div class="step-title">Your farm</div>
+  <div class="card">
+    <div class="card-head">
+      <span class="section-number">SECTION 2</span>
+      <h2>Your farm and your tea harvest</h2>
+      <p>Tell us about your farm and how much tea you grew this season.</p>
+    </div>
+    <div class="tip">💡 <strong>Tip:</strong> Write the amount in <strong>dry kilograms</strong> — that is the weight of the tea after it has dried. If you are not sure, give your best guess.</div>
+    <div class="card-body">
+
+      ${numberField('a_totalFarm','Total size of your farm','hectares',DATA.sectionA.totalFarm)}
+      ${numberField('a_rooibosArea','How many hectares do you use for Rooibos?','hectares',DATA.sectionA.rooibosArea)}
+      ${radioField('a_prodType','What type of Rooibos do you grow?',['Wild tea from the veld (not planted)','Planted and cultivated','Both wild and planted'],DATA.sectionA.prodType)}
+      ${numberField('a_ageStand','How old is your oldest Rooibos?','years',DATA.sectionA.ageStand)}
+
+      <div class="divider">── This season's harvest ──</div>
+
+      ${numberField('a_harvestGreen','Green (unoxidised) Rooibos harvested','kg dry',DATA.sectionA.harvestGreen,'Write 0 if you do not grow green Rooibos')}
+      ${numberField('a_harvestRed','Red (traditional) Rooibos harvested','kg dry',DATA.sectionA.harvestRed)}
+      ${numberField('a_harvestTotal','TOTAL Rooibos harvested (green + red together)','kg dry',DATA.sectionA.harvestTotal)}
+      ${numberField('a_coopPct','What % of your harvest did you sell through the co-operative?','%',DATA.sectionA.coopPct)}
+      ${numberField('a_prevHarvest','Last season total harvest (for comparison)','kg dry',DATA.sectionA.prevHarvest,'Write 0 if this is your first season')}
+      ${numberField('a_yearsOnProp','How many years have you farmed Rooibos on this property?','years',DATA.sectionA.yearsOnProp)}
+
+    </div>
+  </div>
+  ${navButtons(true, true)}`;
+}
+
+// ── SECTION B ────────────────────────────
+function renderB() {
+  return `<div class="step-title">Workers & wages</div>
+  <div class="card">
+    <div class="card-head">
+      <span class="section-number">SECTION 3</span>
+      <h2>Workers and wages</h2>
+      <p>Tell us what you paid workers who helped with your Rooibos this season.</p>
+    </div>
+    <div class="tip">💡 <strong>Tip:</strong> Only include workers who helped with Rooibos — harvesting, curing, sorting, or loading. If a worker also did other farm work, only count the Rooibos part.</div>
+    <div class="card-body">
+
+      <div class="divider">── Full-time workers (work all year) ──</div>
+      ${numberField('b_permWorkers','How many full-time workers helped with Rooibos?','workers',DATA.sectionB.permWorkers)}
+      ${numberField('b_permWage','Average monthly wage per full-time worker','R / month',DATA.sectionB.permWage)}
+      ${numberField('b_permMonths','How many months of the year did they work on Rooibos?','months',DATA.sectionB.permMonths)}
+
+      <div class="divider">── Seasonal workers (harvest time only) ──</div>
+      ${numberField('b_seasonWorkers','How many seasonal workers did you hire?','workers',DATA.sectionB.seasonWorkers)}
+      ${numberField('b_seasonRate','What did you pay each seasonal worker per day?','R / day',DATA.sectionB.seasonRate)}
+      ${numberField('b_seasonDays','How many days did seasonal workers work in total?','total days',DATA.sectionB.seasonDays)}
+
+      <div class="divider">── Extra worker costs ──</div>
+      ${numberField('b_uif','UIF and PAYE you paid for workers (employer part)','R / year',DATA.sectionB.uif,'Write 0 if you are not sure')}
+      ${numberField('b_coida','Workmen's compensation (COIDA) payment','R / year',DATA.sectionB.coida,'Write 0 if you are not sure')}
+      ${numberField('b_transport','Cost to take workers to and from the fields','R / season',DATA.sectionB.transport)}
+
+      <div class="divider">── Totals ──</div>
+      ${numberField('b_totalLabour','TOTAL worker costs this season (all wages and extras added up)','R / season',DATA.sectionB.totalLabour,'Full-time + seasonal + UIF + transport')}
+      ${numberField('b_labourPerKg','Worker cost per kg (total worker cost ÷ total kg harvested)','R / kg',DATA.sectionB.labourPerKg,'Divide your total worker cost by total kg')}
+
+    </div>
+  </div>
+  ${navButtons(true, true)}`;
+}
+
+// ── SECTION C ────────────────────────────
+function renderC() {
+  return `<div class="step-title">Harvesting & transport</div>
+  <div class="card">
+    <div class="card-head">
+      <span class="section-number">SECTION 4</span>
+      <h2>Cutting and moving the tea</h2>
+      <p>Tell us what it cost to cut your Rooibos and bring it to the drying place.</p>
+    </div>
+    <div class="tip">💡 <strong>Tip:</strong> Include everything you spent from cutting the plant to dropping off the dried tea at the co-operative. Include fuel, bags, and any truck costs.</div>
+    <div class="card-body">
+
+      ${numberField('c_equipment','Cutting tools (sickles, knives, loppers) — cost this season','R',DATA.sectionC.equipment,'Write 0 if you did not buy any')}
+      ${numberField('c_maintenance','Fixing and sharpening cutting tools','R',DATA.sectionC.maintenance)}
+      ${numberField('c_bags','Bags, crates, or containers used for collecting tea','R',DATA.sectionC.bags)}
+      ${numberField('c_fuel','Petrol or diesel for your bakkie or tractor on the farm','R',DATA.sectionC.fuel)}
+      ${numberField('c_vehicle','Vehicle repairs and service (Rooibos portion only)','R',DATA.sectionC.vehicle,'Estimate the portion used for Rooibos work')}
+      ${numberField('c_contract','Hired truck or transport to delivery point (if you used one)','R',DATA.sectionC.contract,'Write 0 if you transported yourself')}
+
+      <div class="divider">── Totals ──</div>
+      ${numberField('c_totalHarvest','TOTAL cutting and transport costs this season','R / season',DATA.sectionC.totalHarvest)}
+      ${numberField('c_harvestPerKg','Cutting and transport cost per kg','R / kg',DATA.sectionC.harvestPerKg,'Divide total by your total kg harvested')}
+
+    </div>
+  </div>
+  ${navButtons(true, true)}`;
+}
+
+// ── SECTION D ────────────────────────────
+function renderD() {
+  return `<div class="step-title">Drying & curing</div>
+  <div class="card">
+    <div class="card-head">
+      <span class="section-number">SECTION 5</span>
+      <h2>Drying and curing the tea</h2>
+      <p>Tell us what it cost to dry and cure your Rooibos after harvesting.</p>
+    </div>
+    <div class="tip">💡 <strong>Tip:</strong> Curing is when you wet the green Rooibos and let it turn red (oxidise) in the sun. Include electricity, water, and the cost to use any shared drying area.</div>
+    <div class="card-body">
+
+      ${numberField('d_water','Water used for wetting the tea (red Rooibos only)','R',DATA.sectionD.water,'Write 0 for green Rooibos')}
+      ${numberField('d_electricity','Electricity for fans, pumps, or machinery','R',DATA.sectionD.electricity)}
+      ${numberField('d_dryingMaint','Fixing the drying grids, nets, or drying shed','R',DATA.sectionD.dryingMaint)}
+      ${numberField('d_dryingFuel','Fuel for a dryer machine (if you have one)','R',DATA.sectionD.dryingFuel,'Write 0 if you dry in the sun')}
+      ${numberField('d_milling','Cutting machine wear and repairs','R',DATA.sectionD.milling)}
+      ${numberField('d_sifting','Sifting and sorting equipment','R',DATA.sectionD.sifting)}
+      ${numberField('d_packaging','Bags and packaging for sending tea to co-operative','R',DATA.sectionD.packaging)}
+      ${numberField('d_qualityTest','Moisture testing or quality testing','R',DATA.sectionD.qualityTest,'Write 0 if you did not do any testing')}
+
+      <div class="divider">── Totals ──</div>
+      ${numberField('d_totalProcess','TOTAL drying and curing costs this season','R / season',DATA.sectionD.totalProcess)}
+      ${numberField('d_processPerKg','Drying and curing cost per kg','R / kg',DATA.sectionD.processPerKg)}
+
+    </div>
+  </div>
+  ${navButtons(true, true)}`;
+}
+
+// ── SECTION E ────────────────────────────
+function renderE() {
+  return `<div class="step-title">Land & farm costs</div>
+  <div class="card">
+    <div class="card-head">
+      <span class="section-number">SECTION 6</span>
+      <h2>Land, water, and farm costs</h2>
+      <p>Tell us about the costs of owning or renting your farm — the costs that are there every year even before you plant or harvest.</p>
+    </div>
+    <div class="tip">💡 <strong>Tip:</strong> If your farm also has other crops or animals, only count the part of these costs that is for Rooibos. For example, if Rooibos is on half your land, count half of the rates.</div>
+    <div class="card-body">
+
+      ${numberField('e_rates','Municipal rates and taxes (Rooibos portion)','R / year',DATA.sectionE.rates,'Write 0 if you do not pay rates')}
+      ${numberField('e_lease','Rent or lease payments for your land (if you lease)','R / year',DATA.sectionE.lease,'Write 0 if you own your land')}
+      ${numberField('e_bond','Bond or mortgage payments on your farm (Rooibos portion)','R / year',DATA.sectionE.bond,'Write 0 if you own outright or lease')}
+      ${numberField('e_waterRates','Water rights or irrigation licence fees','R / year',DATA.sectionE.waterRates)}
+      ${numberField('e_borehole','Borehole pump maintenance and electricity','R / year',DATA.sectionE.borehole,'Write 0 if you have no borehole')}
+      ${numberField('e_deprVehicle','Vehicle getting older / losing value this year (depreciation)','R / year',DATA.sectionE.deprVehicle,'Ask your accountant if unsure. Write 0 if not sure.')}
+      ${numberField('e_deprEquip','Drying and processing equipment losing value (depreciation)','R / year',DATA.sectionE.deprEquip)}
+      ${numberField('e_interest','Interest on any farm loan or credit for this season','R / year',DATA.sectionE.interest,'Write 0 if you have no loans')}
+
+      <div class="divider">── Totals ──</div>
+      ${numberField('e_totalCapital','TOTAL land and farm costs this season','R / season',DATA.sectionE.totalCapital)}
+      ${numberField('e_capitalPerKg','Land and farm cost per kg','R / kg',DATA.sectionE.capitalPerKg)}
+
+    </div>
+  </div>
+  ${navButtons(true, true)}`;
+}
+
+// ── SECTION F ────────────────────────────
+function renderF() {
+  return `<div class="step-title">Other costs</div>
+  <div class="card">
+    <div class="card-head">
+      <span class="section-number">SECTION 7</span>
+      <h2>Certification and other costs</h2>
+      <p>Tell us about levy payments, certification fees, insurance, and other small costs.</p>
+    </div>
+    <div class="tip">💡 <strong>Tip:</strong> These are often the costs people forget. Even small amounts add up and affect your floor price. Write 0 if something does not apply to you.</div>
+    <div class="card-body">
+
+      ${numberField('f_rooibosLevy','Rooibos Council levy you paid this season','R',DATA.sectionF.rooibosLevy)}
+      ${numberField('f_fairtrade','Fairtrade certification fee (your share)','R / year',DATA.sectionF.fairtrade,'Write 0 if not certified')}
+      ${numberField('f_organic','Organic certification fee (your share)','R / year',DATA.sectionF.organic,'Write 0 if not certified')}
+      ${numberField('f_insurance','Farm insurance (Rooibos portion only)','R / year',DATA.sectionF.insurance)}
+      ${numberField('f_seeds','Seeds or cuttings for new Rooibos plants','R',DATA.sectionF.seeds,'Write 0 if you did not plant any new plants')}
+      ${numberField('f_accounting','Bookkeeper or accountant fees (Rooibos portion)','R / year',DATA.sectionF.accounting,'Write 0 if you do your own books')}
+
+      <div class="divider">── Totals ──</div>
+      ${numberField('f_totalOverhead','TOTAL certification and other costs this season','R / season',DATA.sectionF.totalOverhead)}
+      ${numberField('f_overheadPerKg','Other costs per kg','R / kg',DATA.sectionF.overheadPerKg)}
+
+      <div class="divider" style="margin-top:20px">── Your overall cost summary ──</div>
+      <div style="background:var(--green-light);border-radius:12px;padding:16px;margin-top:8px">
+        <p style="font-size:14px;color:var(--green-dark);font-weight:700;margin-bottom:10px">Add up all your per-kg costs from each section to find your total cost per kg:</p>
+        ${numberField('summary_labourPerKg','Workers cost per kg (from Section 3)','R / kg',DATA.sectionB.labourPerKg||'')}
+        ${numberField('summary_harvestPerKg','Cutting and transport per kg (from Section 4)','R / kg',DATA.sectionC.harvestPerKg||'')}
+        ${numberField('summary_processPerKg','Drying and curing per kg (from Section 5)','R / kg',DATA.sectionD.processPerKg||'')}
+        ${numberField('summary_capitalPerKg','Land and farm costs per kg (from Section 6)','R / kg',DATA.sectionE.capitalPerKg||'')}
+        ${numberField('summary_overheadPerKg','Other costs per kg (from Section 7)','R / kg',DATA.sectionF.overheadPerKg||'')}
+        <div style="background:var(--green);color:#fff;border-radius:10px;padding:14px;margin-top:14px;text-align:center">
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.85">Your estimated cost per kg</div>
+          <div style="font-size:32px;font-weight:800;margin-top:4px" id="totalCopDisplay">R 0.00</div>
+          <div style="font-size:12px;opacity:.75;margin-top:2px">This is what it costs you to produce 1 kg of Rooibos</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  ${navButtons(true, true, true)}`;
+}
+
+// ── COMPLETE ─────────────────────────────
+function renderComplete() {
+  const totalKg = parseFloat(DATA.sectionA.harvestTotal)||0;
+  const cop = calcTotalCOP();
+  const mfp = (cop * 1.15).toFixed(2);
+  return `<div class="card"><div class="complete">
+    <div class="complete-icon">🎉</div>
+    <h1>Well done! The survey is finished.</h1>
+    <p>Thank you for completing the survey. Your answers will help the co-operative set a fair floor price for everyone's tea.</p>
+    <div class="summary-grid">
+      <div class="summary-item"><div class="s-label">Your harvest</div><div class="s-val">${totalKg > 0 ? totalKg.toLocaleString() + ' kg' : '— not entered'}</div></div>
+      <div class="summary-item"><div class="s-label">Your cost per kg</div><div class="s-val">${cop > 0 ? 'R ' + cop.toFixed(2) : '— not entered'}</div></div>
+      <div class="summary-item"><div class="s-label">Suggested min. price</div><div class="s-val">${cop > 0 ? 'R ' + mfp : '— not entered'}</div></div>
+      <div class="summary-item"><div class="s-label">Survey date</div><div class="s-val">${DATA.meta.date}</div></div>
+    </div>
+    <div class="tip" style="text-align:left;margin:0 0 16px">📄 <strong>Download your answers:</strong> Press the button below to save a CSV file. Give this file to the co-operative manager, or keep it for your own records.</div>
+    <button class="btn btn-csv" style="width:100%;margin-bottom:10px" onclick="downloadCSV()">⬇ Download my answers as a spreadsheet (CSV)</button>
+    <button class="btn btn-prev" style="width:100%;margin-top:8px" onclick="goToStep(STEPS.indexOf('sectionF'))">← Go back and change something</button>
+    <p style="font-size:12px;color:var(--text-soft);margin-top:16px">The CSV file can be opened with Microsoft Excel, Google Sheets, or any other spreadsheet program. The co-operative manager can also open it to read your answers.</p>
+  </div></div>`;
+}
+
+// ══════════════════════════════════════════
+// FIELD HELPERS
+// ══════════════════════════════════════════
+function radioField(name, label, options, current) {
+  const opts = options.map((o,i) => `
+    <label class="opt${current===o?' selected':''}">
+      <input type="radio" name="${name}" value="${o}" ${current===o?'checked':''}> ${o}
+    </label>`).join('');
+  return `<div class="field" id="field_${name}">
+    <label>${label}</label>
+    <div class="options">${opts}</div>
+    <span class="err-msg">Please select an answer</span>
+  </div>`;
+}
+
+function numberField(name, label, unit, current, hint) {
+  return `<div class="field" id="field_${name}">
+    <label>${label}${unit ? ` <span style="font-size:12px;font-weight:600;color:var(--text-soft)">(${unit})</span>` : ''}</label>
+    ${hint ? `<div class="hint">${hint}</div>` : ''}
+    <div class="input-wrap">
+      <input type="number" name="${name}" min="0" step="0.01" placeholder="0" value="${current||''}" inputmode="decimal">
+      ${unit ? `<span class="input-unit">${unit}</span>` : ''}
+    </div>
+    <span class="err-msg">Please enter a number (write 0 if it does not apply)</span>
+  </div>`;
+}
+
+function navButtons(showPrev, showNext, isLast=false) {
+  return `<div class="btn-row">
+    ${showPrev ? `<button class="btn btn-prev" onclick="prevStep()">← Back</button>` : ''}
+    ${showNext && !isLast ? `<button class="btn btn-next" onclick="nextStep()">Next →</button>` : ''}
+    ${isLast ? `<button class="btn btn-submit" onclick="submitSurvey()">Finish & see my results ✓</button>` : ''}
+  </div>`;
+}
+
+// ══════════════════════════════════════════
+// LISTENERS — save values as user types
+// ══════════════════════════════════════════
+function attachListeners() {
+  // radios
+  document.querySelectorAll('input[type=radio]').forEach(el => {
+    el.addEventListener('change', function() {
+      saveField(this.name, this.value);
+      this.closest('.options').querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+      this.closest('.opt').classList.add('selected');
+    });
+  });
+  // numbers / text
+  document.querySelectorAll('input[type=number], input[type=text]').forEach(el => {
+    el.addEventListener('input', function() { saveField(this.name, this.value); updateCOPDisplay(); });
+  });
+  updateCOPDisplay();
+}
+
+function saveField(name, value) {
+  const parts = name.split('_');
+  if (parts.length < 2) return;
+  const sec = parts[0];
+  const key = parts.slice(1).join('_');
+  const secMap = { demo:'demo', a:'sectionA', b:'sectionB', c:'sectionC', d:'sectionD', e:'sectionE', f:'sectionF', summary:'sectionF', meta:'meta' };
+  const keyMap = { summary_labourPerKg:'labourPerKg', summary_harvestPerKg:'harvestPerKg', summary_processPerKg:'processPerKg', summary_capitalPerKg:'capitalPerKg', summary_overheadPerKg:'overheadPerKg' };
+  if (secMap[sec] && DATA[secMap[sec]] !== undefined) {
+    const realKey = keyMap[name] || key;
+    if (sec === 'summary') {
+      // write back to source sections
+      const kmap2 = { labourPerKg:'sectionB', harvestPerKg:'sectionC', processPerKg:'sectionD', capitalPerKg:'sectionE', overheadPerKg:'sectionF' };
+      if (kmap2[realKey]) DATA[kmap2[realKey]][realKey] = value;
+    } else {
+      DATA[secMap[sec]][realKey] = value;
+    }
+  }
+}
+
+function calcTotalCOP() {
+  const vals = [DATA.sectionB.labourPerKg, DATA.sectionC.harvestPerKg, DATA.sectionD.processPerKg, DATA.sectionE.capitalPerKg, DATA.sectionF.overheadPerKg];
+  return vals.reduce((s,v) => s + (parseFloat(v)||0), 0);
+}
+
+function updateCOPDisplay() {
+  const el = document.getElementById('totalCopDisplay');
+  if (!el) return;
+  const cop = calcTotalCOP();
+  el.textContent = 'R ' + cop.toFixed(2);
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+function nextStep() {
+  currentStep++;
+  if (currentStep >= STEPS.length) currentStep = STEPS.length - 1;
+  render();
+}
+function prevStep() {
+  currentStep--;
+  if (currentStep < 0) currentStep = 0;
+  render();
+}
+function goToStep(i) {
+  currentStep = i;
+  render();
+}
+function submitSurvey() {
+  currentStep = STEPS.indexOf('complete');
+  render();
+}
+
+// ══════════════════════════════════════════
+// CSV EXPORT
+// ══════════════════════════════════════════
+function downloadCSV() {
+  const rows = [];
+  const q = v => `"${String(v||'').replace(/"/g,'""')}"`;
+
+  rows.push(['CEDERBERG ROOIBOS FARMERS CO-OPERATIVE — Annual Cost of Production Survey']);
+  rows.push(['Survey date', DATA.meta.date]);
+  rows.push(['']);
+
+  // Demographics
+  rows.push(['SECTION 1: DEMOGRAPHIC PROFILE (ANONYMOUS)']);
+  rows.push(['Field','Answer']);
+  const demoLabels = {
+    ageRange:'Age range', gender:'Gender', popGroup:'Population group',
+    language:'Home language', disability:'Disability', education:'Highest education',
+    agriTraining:'Agricultural training', yearsRooibos:'Years farming Rooibos',
+    generational:'Generational farming', primaryIncome:'Primary income source',
+    dependants:'Household dependants', tenure:'Land tenure',
+    memberSince:'Co-op member since', voiceHeard:'Voice heard in co-op',
+    smartphone:'Smartphone access'
+  };
+  Object.entries(demoLabels).forEach(([k,lbl]) => rows.push([q(lbl), q(DATA.demo[k])]));
+  rows.push(['']);
+
+  // Section A
+  rows.push(['SECTION 2: FARM AND HARVEST PROFILE']);
+  rows.push(['Field','Value','Unit']);
+  const aLabels = {
+    totalFarm:['Total farm area','hectares'], rooibosArea:['Rooibos area','hectares'],
+    prodType:['Production type',''], ageStand:['Age of oldest stand','years'],
+    harvestGreen:['Green Rooibos harvested','kg dry'], harvestRed:['Red Rooibos harvested','kg dry'],
+    harvestTotal:['Total harvest','kg dry'], coopPct:['Sold through co-op','%'],
+    prevHarvest:['Previous season harvest','kg dry'], yearsOnProp:['Years on this property','years']
+  };
+  Object.entries(aLabels).forEach(([k,[lbl,unit]]) => rows.push([q(lbl), q(DATA.sectionA[k]), q(unit)]));
+  rows.push(['']);
+
+  // Section B
+  rows.push(['SECTION 3: LABOUR COSTS']);
+  rows.push(['Field','Value','Unit']);
+  const bLabels = {
+    permWorkers:['Full-time workers','count'], permWage:['Monthly wage per worker','R'],
+    permMonths:['Months worked on Rooibos','months'], seasonWorkers:['Seasonal workers','count'],
+    seasonRate:['Daily rate per seasonal worker','R'], seasonDays:['Total seasonal worker-days','days'],
+    uif:['UIF/PAYE employer contribution','R/year'], coida:['COIDA payment','R/year'],
+    transport:['Worker transport cost','R/season'], totalLabour:['TOTAL labour cost','R/season'],
+    labourPerKg:['Labour cost per kg','R/kg']
+  };
+  Object.entries(bLabels).forEach(([k,[lbl,unit]]) => rows.push([q(lbl), q(DATA.sectionB[k]), q(unit)]));
+  rows.push(['']);
+
+  // Section C
+  rows.push(['SECTION 4: HARVESTING AND TRANSPORT COSTS']);
+  rows.push(['Field','Value','Unit']);
+  const cLabels = {
+    equipment:['Cutting tools','R'], maintenance:['Tool maintenance','R'],
+    bags:['Bags and crates','R'], fuel:['Fuel (on-farm)','R'],
+    vehicle:['Vehicle maintenance (Rooibos portion)','R'], contract:['Hired transport','R'],
+    totalHarvest:['TOTAL harvesting and transport','R/season'], harvestPerKg:['Harvest cost per kg','R/kg']
+  };
+  Object.entries(cLabels).forEach(([k,[lbl,unit]]) => rows.push([q(lbl), q(DATA.sectionC[k]), q(unit)]));
+  rows.push(['']);
+
+  // Section D
+  rows.push(['SECTION 5: PROCESSING AND CURING COSTS']);
+  rows.push(['Field','Value','Unit']);
+  const dLabels = {
+    water:['Water for oxidation','R'], electricity:['Electricity','R'],
+    dryingMaint:['Drying equipment maintenance','R'], dryingFuel:['Fuel for dryer','R'],
+    milling:['Milling equipment','R'], sifting:['Sifting equipment','R'],
+    packaging:['Packaging','R'], qualityTest:['Quality testing','R'],
+    totalProcess:['TOTAL processing cost','R/season'], processPerKg:['Processing cost per kg','R/kg']
+  };
+  Object.entries(dLabels).forEach(([k,[lbl,unit]]) => rows.push([q(lbl), q(DATA.sectionD[k]), q(unit)]));
+  rows.push(['']);
+
+  // Section E
+  rows.push(['SECTION 6: LAND, WATER AND CAPITAL COSTS']);
+  rows.push(['Field','Value','Unit']);
+  const eLabels = {
+    rates:['Municipal rates (Rooibos portion)','R/year'], lease:['Lease payments','R/year'],
+    bond:['Bond/mortgage (Rooibos portion)','R/year'], waterRates:['Water rights fee','R/year'],
+    borehole:['Borehole maintenance','R/year'], deprVehicle:['Vehicle depreciation','R/year'],
+    deprEquip:['Equipment depreciation','R/year'], interest:['Loan interest','R/year'],
+    totalCapital:['TOTAL capital costs','R/season'], capitalPerKg:['Capital cost per kg','R/kg']
+  };
+  Object.entries(eLabels).forEach(([k,[lbl,unit]]) => rows.push([q(lbl), q(DATA.sectionE[k]), q(unit)]));
+  rows.push(['']);
+
+  // Section F
+  rows.push(['SECTION 7: CERTIFICATION AND OVERHEAD COSTS']);
+  rows.push(['Field','Value','Unit']);
+  const fLabels = {
+    rooibosLevy:['Rooibos Council levy','R'], fairtrade:['Fairtrade certification fee','R/year'],
+    organic:['Organic certification fee','R/year'], insurance:['Farm insurance (Rooibos portion)','R/year'],
+    seeds:['Seeds and cuttings','R'], accounting:['Accounting fees','R/year'],
+    totalOverhead:['TOTAL overhead costs','R/season'], overheadPerKg:['Overhead cost per kg','R/kg']
+  };
+  Object.entries(fLabels).forEach(([k,[lbl,unit]]) => rows.push([q(lbl), q(DATA.sectionF[k]), q(unit)]));
+  rows.push(['']);
+
+  // Summary
+  const cop = calcTotalCOP();
+  rows.push(['COST SUMMARY']);
+  rows.push(['Field','Value','Unit']);
+  rows.push([q('Labour cost per kg'), q(DATA.sectionB.labourPerKg), q('R/kg')]);
+  rows.push([q('Harvesting and transport per kg'), q(DATA.sectionC.harvestPerKg), q('R/kg')]);
+  rows.push([q('Processing and curing per kg'), q(DATA.sectionD.processPerKg), q('R/kg')]);
+  rows.push([q('Land and capital per kg'), q(DATA.sectionE.capitalPerKg), q('R/kg')]);
+  rows.push([q('Overhead per kg'), q(DATA.sectionF.overheadPerKg), q('R/kg')]);
+  rows.push([q('TOTAL COST OF PRODUCTION PER KG'), q(cop.toFixed(2)), q('R/kg')]);
+  rows.push([q('Minimum Floor Price (at 15% margin)'), q((cop*1.15).toFixed(2)), q('R/kg')]);
+
+  const csv = rows.map(r => Array.isArray(r) ? r.join(',') : r).join('\n');
+  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Rooibos_COP_Survey_${DATA.meta.date.replace(/-/g,'')}.csv`;
+  a.click();
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+render();
+</script>
+</body>
+</html>
